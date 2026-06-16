@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowGuide AI - Tu Experto Personal en Belleza y Skincare</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        beauty: {
+                            50: '#FDF8F5',
+                            100: '#FBEFEA',
+                            200: '#F7DFD4',
+                            300: '#EFA995',
+                            400: '#E48C74',
+                            500: '#D36F56',
+                            600: '#B8533C',
+                            700: '#993F2B',
+                            800: '#7E3423',
+                            900: '#682C1F',
+                            gold: '#D4AF37',
+                            dark: '#2A1F1D',
+                            cream: '#FAF6F0',
+                            sage: '#8F9779'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos de scrollbar personalizados */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #EFA995;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D36F56;
+        }
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-beauty-50 text-beauty-dark font-sans min-h-screen flex flex-col">
+
+    <!-- Header / Barra de Navegación -->
+    <header class="bg-white border-b border-beauty-200 sticky top-0 z-50 px-4 py-3 md:px-8 shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-beauty-400 to-beauty-300 rounded-full flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-xl md:text-2xl tracking-wide bg-gradient-to-r from-beauty-900 to-beauty-500 bg-clip-text text-transparent">GlowGuide AI</h1>
+                    <p class="text-[10px] uppercase tracking-widest text-beauty-500 font-semibold">Tu Asesor Experto en Belleza</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar('profile-sidebar')" class="md:hidden p-2 rounded-full hover:bg-beauty-100 text-beauty-700 relative" title="Mi Perfil">
+                    <i data-lucide="user-cog" class="w-5 h-5"></i>
+                    <span id="profile-indicator" class="absolute top-1 right-1 w-2.5 h-2.5 bg-beauty-500 rounded-full border border-white hidden"></span>
+                </button>
+                <button onclick="toggleSidebar('vanity-sidebar')" class="p-2 rounded-full hover:bg-beauty-100 text-beauty-700 relative" title="Mi Tocador Virtual">
+                    <i data-lucide="pocket" class="w-5 h-5"></i>
+                    <span id="vanity-badge" class="absolute -top-1 -right-1 bg-beauty-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                </button>
+                <div class="hidden md:flex items-center gap-2 text-xs bg-beauty-100 px-3 py-1.5 rounded-full text-beauty-700">
+                    <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                    <span id="status-label">Lorelai Conectada</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row relative overflow-hidden h-[calc(100vh-65px)]">
+        
+        <!-- SIDEBAR IZQUIERDA: Perfil Diagnóstico Personalizado -->
+        <aside id="profile-sidebar" class="fixed inset-y-0 left-0 z-40 w-80 bg-white border-r border-beauty-200 p-6 flex flex-col transform -translate-x-full md:translate-x-0 md:static transition-transform duration-300 ease-in-out overflow-y-auto h-full">
+            <div class="flex items-center justify-between mb-6 md:hidden">
+                <h3 class="font-serif font-bold text-lg text-beauty-900">Configurar Perfil</h3>
+                <button onclick="toggleSidebar('profile-sidebar')" class="p-1 hover:bg-beauty-100 rounded-full text-beauty-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 mb-4">
+                <i data-lucide="sliders" class="w-5 h-5 text-beauty-500"></i>
+                <h2 class="font-serif font-bold text-lg text-beauty-900">Tu Perfil de Belleza</h2>
+            </div>
+            <p class="text-xs text-beauty-600 mb-6">Completa estos datos para que Lorelai adapte sus recomendaciones al instante sin necesidad de preguntar de nuevo.</p>
+
+            <form id="beauty-profile-form" class="space-y-4 flex-1" onchange="updateProfileSettings()">
+                <!-- Tipo de Piel -->
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Tipo de Piel</label>
+                    <select id="skin-type" class="w-full bg-beauty-50 border border-beauty-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beauty-300">
+                        <option value="">No especificado</option>
+                        <option value="Seca">Seca (Tirantez, descamación)</option>
+                        <option value="Grasa">Grasa (Brillo general, poros dilatados)</option>
+                        <option value="Mixta">Mixta (Zona T grasa, mejillas secas)</option>
+                        <option value="Sensible">Sensible (Rojeces, reactiva)</option>
+                        <option value="Normal">Normal (Equilibrada, suave)</option>
+                    </select>
+                </div>
+
+                <!-- Tono y Subtono -->
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Tono de Piel</label>
+                    <select id="skin-tone" class="w-full bg-beauty-50 border border-beauty-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beauty-300">
+                        <option value="">No especificado</option>
+                        <option value="Muy Claro / Porcelana">Muy Claro / Porcelana</option>
+                        <option value="Claro">Claro</option>
+                        <option value="Medio / Oliva">Medio / Oliva</option>
+                        <option value="Bronceado">Bronceado</option>
+                        <option value="Oscuro / Profundo">Oscuro / Profundo</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Subtono</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer border border-beauty-200 rounded-lg p-2 text-center text-xs block hover:bg-beauty-100 transition-colors">
+                            <input type="radio" name="skin-subtone" value="Cálido" class="sr-only">
+                            <div class="w-4 h-4 rounded-full bg-[#E8C39E] mx-auto mb-1 border"></div>
+                            <span>Cálido</span>
+                        </label>
+                        <label class="cursor-pointer border border-beauty-200 rounded-lg p-2 text-center text-xs block hover:bg-beauty-100 transition-colors">
+                            <input type="radio" name="skin-subtone" value="Frío" class="sr-only">
+                            <div class="w-4 h-4 rounded-full bg-[#E5B5B5] mx-auto mb-1 border"></div>
+                            <span>Frío</span>
+                        </label>
+                        <label class="cursor-pointer border border-beauty-200 rounded-lg p-2 text-center text-xs block hover:bg-beauty-100 transition-colors">
+                            <input type="radio" name="skin-subtone" value="Neutro" class="sr-only">
+                            <div class="w-4 h-4 rounded-full bg-[#E4BEAA] mx-auto mb-1 border"></div>
+                            <span>Neutro</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Presupuesto -->
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Rango de Presupuesto</label>
+                    <select id="budget" class="w-full bg-beauty-50 border border-beauty-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beauty-300">
+                        <option value="">No especificado</option>
+                        <option value="Económico (Droguería/Supermercado)">Económico / Droguería (Maybelline, NYX, e.l.f.)</option>
+                        <option value="Medio / Profesional">Gama Media (Fenty, Sephora, Clinique)</option>
+                        <option value="Alta Gama / Lujo">Alta Gama / Lujo (Chanel, Dior, Charlotte Tilbury)</option>
+                    </select>
+                </div>
+
+                <!-- Objetivo Principal -->
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Objetivo del Maquillaje</label>
+                    <select id="makeup-goal" class="w-full bg-beauty-50 border border-beauty-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-beauty-300">
+                        <option value="">No especificado</option>
+                        <option value="Natural para Diario">Natural / "No-Makeup" Look</option>
+                        <option value="Oficina / Profesional">Oficina o Colegio</option>
+                        <option value="Social / Evento de Día">Social / Evento de Día</option>
+                        <option value="Fiesta / Glamour de Noche">Fiesta / Noche Glam</option>
+                        <option value="Fotografía / Novia / Boda">Fotografía HD</option>
+                    </select>
+                </div>
+
+                <!-- Preferencias Éticas/Ingredientes -->
+                <div>
+                    <label class="block text-xs font-semibold text-beauty-800 uppercase tracking-wider mb-2">Preferencias Especiales</label>
+                    <div class="space-y-1.5 text-xs">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pref-crueltyfree" class="rounded text-beauty-500 focus:ring-beauty-300">
+                            <span>Cruelty-Free (Libre de crueldad)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pref-vegan" class="rounded text-beauty-500 focus:ring-beauty-300">
+                            <span>Vegano</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pref-clean" class="rounded text-beauty-500 focus:ring-beauty-300">
+                            <span>Clean Beauty / Sin Fragancia</span>
+                        </label>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Panel de Ajustes de Conexión -->
+            <div class="mt-6 pt-4 border-t border-beauty-200">
+                <details class="group">
+                    <summary class="flex items-center justify-between text-xs font-bold text-beauty-800 cursor-pointer select-none">
+                        <span>MODO DE CONEXIÓN</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-beauty-400 group-open:rotate-180 transition-transform"></i>
+                    </summary>
+                    <div class="mt-2 space-y-2">
+                        <p class="text-[10px] text-beauty-600 leading-relaxed">El chatbot tiene un sistema inteligente de simulación offline para que tu tarea funcione perfectamente sin importar el internet. También puedes ingresar una clave de API aquí:</p>
+                        <input type="password" id="user-api-key" placeholder="Tu API Key de Gemini..." oninput="saveUserApiKey()" class="w-full bg-beauty-50 border border-beauty-200 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-beauty-300 text-beauty-900">
+                    </div>
+                </details>
+            </div>
+
+            <button onclick="clearProfile()" class="text-xs text-beauty-500 hover:text-beauty-700 mt-6 text-left flex items-center gap-1.5 underline">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Restablecer perfil
+            </button>
+        </aside>
+
+        <!-- SECCIÓN CENTRAL: Chat y Recomendaciones -->
+        <section class="flex-1 flex flex-col h-full bg-[#FCF9F6]">
+            
+            <!-- Barra superior del Chat -->
+            <div class="bg-white border-b border-beauty-100 p-3 px-6 flex items-center justify-between shadow-xs">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-9 h-9 bg-beauty-200 rounded-full flex items-center justify-center text-beauty-700 font-serif font-bold">
+                            L
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white animate-pulse"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-bold text-sm text-beauty-900">Consejera Lorelai</h3>
+                        <p class="text-[10px] text-beauty-600">Especialista en Maquillaje y Skincare</p>
+                    </div>
+                </div>
+                <div class="text-xs text-beauty-500 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+                    <span class="text-emerald-600 font-medium">Asesoría Segura y Escolar</span>
+                </div>
+            </div>
+
+            <!-- Contenedor de Mensajes -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4">
+                <!-- Mensaje de bienvenida de Lorelai -->
+                <div class="flex gap-3 max-w-2xl animate-fade-in">
+                    <div class="w-8 h-8 rounded-full bg-beauty-200 flex items-center justify-center text-beauty-700 flex-shrink-0 text-xs font-serif font-semibold">
+                        L
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-beauty-100">
+                        <p class="text-sm leading-relaxed text-beauty-900">
+                            ¡Hola! Qué alegría saludarte. Me encanta poder ser tu guía de belleza personal hoy. 💖
+                        </p>
+                        <p class="text-sm leading-relaxed text-beauty-900 mt-2">
+                            Cuéntame, ¿qué tienes en mente? ¿Buscas una rutina de preparación de piel, quieres conocer ingredientes cosméticos seguros o aprender a elegir tu rubor e iluminador ideal?
+                        </p>
+                        <p class="text-sm leading-relaxed text-beauty-900 mt-2">
+                            <em>Tip: ¡Puedes hacerme preguntas de cualquier cosmético, brochas de maquillaje o sobre marcas éticas Cruelty-Free!</em>
+                        </p>
+                        
+                        <!-- Accesos rápidos / Sugerencias de prompt -->
+                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="quickPrompt('¿Qué son los ingredientes Clean Beauty y qué químicos debo evitar?')" class="text-left text-xs bg-beauty-50 hover:bg-beauty-100 border border-beauty-200 rounded-xl p-2.5 text-beauty-800 flex items-center gap-2 transition-all">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-beauty-500"></i>
+                                <span>Ingredientes Seguros vs Químicos</span>
+                            </button>
+                            <button onclick="quickPrompt('¿Cómo elijo un rubor y un iluminador para mi tono de piel?')" class="text-left text-xs bg-beauty-50 hover:bg-beauty-100 border border-beauty-200 rounded-xl p-2.5 text-beauty-800 flex items-center gap-2 transition-all">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-beauty-400"></i>
+                                <span>Elegir Rubor & Iluminador</span>
+                            </button>
+                            <button onclick="quickPrompt('¿Qué diferencia hay entre cosmética Cruelty-Free y Vegana?')" class="text-left text-xs bg-beauty-50 hover:bg-beauty-100 border border-beauty-200 rounded-xl p-2.5 text-beauty-800 flex items-center gap-2 transition-all">
+                                <i data-lucide="leaf" class="w-4 h-4 text-emerald-500"></i>
+                                <span>Cosmética Vegana y Cruelty-free</span>
+                            </button>
+                            <button onclick="quickPrompt('¿Qué brochas o esponjas necesito para empezar mi kit de maquillaje?')" class="text-left text-xs bg-beauty-50 hover:bg-beauty-100 border border-beauty-200 rounded-xl p-2.5 text-beauty-800 flex items-center gap-2 transition-all">
+                                <i data-lucide="brush" class="w-4 h-4 text-beauty-400"></i>
+                                <span>Brochas y esponjas esenciales</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicador de carga -->
+                <div id="typing-indicator" class="flex gap-3 max-w-2xl animate-pulse hidden">
+                    <div class="w-8 h-8 rounded-full bg-beauty-200 flex items-center justify-center text-beauty-700 text-xs font-serif font-semibold">
+                        L
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-beauty-100 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 bg-beauty-300 rounded-full animate-bounce" style="animation-delay: 0ms"></span>
+                        <span class="w-2.5 h-2.5 bg-beauty-300 rounded-full animate-bounce" style="animation-delay: 150ms"></span>
+                        <span class="w-2.5 h-2.5 bg-beauty-300 rounded-full animate-bounce" style="animation-delay: 300ms"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Zona de Entrada del Mensaje -->
+            <div class="p-4 bg-white border-t border-beauty-100">
+                <div class="max-w-3xl mx-auto flex gap-2 items-center">
+                    <input type="text" id="user-input" onkeydown="handleKeyDown(event)" placeholder="Pregunta sobre cosméticos, ingredientes o técnicas de aplicación..." class="flex-1 bg-beauty-50 border border-beauty-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-beauty-300 text-beauty-900 placeholder-beauty-600">
+                    <button onclick="sendMessage()" class="w-11 h-11 bg-beauty-500 hover:bg-beauty-600 text-white rounded-2xl flex items-center justify-center shadow-md hover:shadow-lg transition-all" title="Enviar mensaje">
+                        <i data-lucide="send-horizontal" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-beauty-600 mt-2 flex items-center justify-center gap-1">
+                    <i data-lucide="heart" class="w-3 h-3 text-beauty-400 fill-beauty-400"></i>
+                    <span>Proyecto Escolar Autorizado. Lorelai promueve la salud y el bienestar de la piel.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- SIDEBAR DERECHA: Tocador Virtual / Favoritos -->
+        <aside id="vanity-sidebar" class="fixed inset-y-0 right-0 z-40 w-80 bg-white border-l border-beauty-200 p-6 flex flex-col transform translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out h-full">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="pocket" class="w-5 h-5 text-beauty-500"></i>
+                    <h2 class="font-serif font-bold text-lg text-beauty-900">Tocador Virtual</h2>
+                </div>
+                <button onclick="toggleSidebar('vanity-sidebar')" class="lg:hidden p-1 hover:bg-beauty-100 rounded-full text-beauty-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <p class="text-xs text-beauty-600 mb-4">Guarda aquí los productos recomendados que te gustaría comprar, probar o investigar más tarde.</p>
+
+            <!-- Sección Añadir Rápido -->
+            <div class="bg-beauty-50 rounded-xl p-3 border border-beauty-200 mb-4">
+                <h4 class="text-xs font-bold text-beauty-800 uppercase tracking-wider mb-2">Añadir producto rápido</h4>
+                <div class="flex gap-1.5">
+                    <input type="text" id="quick-product-name" placeholder="Ej. Bloqueador FPS 50 Neutrogena" class="flex-1 bg-white border border-beauty-200 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-beauty-300">
+                    <button onclick="addQuickProduct()" class="bg-beauty-400 hover:bg-beauty-500 text-white rounded-lg px-2.5 py-1 text-xs transition-colors flex items-center justify-center">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de Productos en el Tocador -->
+            <div class="flex-1 overflow-y-auto space-y-2 pr-1" id="vanity-list">
+                <div class="text-center py-8 text-beauty-500" id="empty-vanity-msg">
+                    <i data-lucide="sparkle" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+                    <p class="text-xs">Tu tocador está vacío.</p>
+                    <p class="text-[10px] mt-1 text-beauty-600">Guarda productos desde tus recomendaciones.</p>
+                </div>
+                <!-- Los elementos añadidos dinámicamente irán aquí -->
+            </div>
+
+            <!-- Compartir o Guardar rutina -->
+            <div class="pt-4 border-t border-beauty-100 mt-4 space-y-2">
+                <button onclick="copyVanityList()" class="w-full bg-beauty-100 hover:bg-beauty-200 text-beauty-800 font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 transition-colors">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar mi Lista de Productos
+                </button>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- Modal para Notificaciones Custom -->
+    <div id="custom-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full bg-beauty-dark text-white rounded-2xl p-4 shadow-xl flex items-start gap-3">
+        <div class="p-1 bg-beauty-500 rounded-full text-white">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+        </div>
+        <div class="flex-1">
+            <h5 class="font-bold text-sm text-beauty-100" id="notif-title">Notificación</h5>
+            <p class="text-xs text-beauty-300 mt-0.5" id="notif-message">Mensaje informativo de la aplicación.</p>
+        </div>
+        <button onclick="hideNotification()" class="text-beauty-400 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- Scripts y Lógica de Aplicación -->
+    <script>
+        // Configuración de clave de API del Entorno (Gemini API)
+        const apiKey = ""; // El sandbox inyectará la clave aquí automáticamente.
+
+        // Estado de la conversación
+        let chatHistory = [];
+        let savedVanityProducts = [];
+
+        // Función segura para crear iconos de Lucide sin colapsar el script si el recurso externo falla
+        function safeCreateIcons() {
+            if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                try {
+                    lucide.createIcons();
+                } catch (e) {
+                    console.warn("Fallo leve al inicializar iconos de Lucide visuales:", e);
+                }
+            }
+        }
+
+        // Inicializar al cargar la página de manera controlada
+        window.addEventListener('DOMContentLoaded', () => {
+            safeCreateIcons();
+            loadVanityFromLocalStorage();
+            loadUserApiKey();
+        });
+
+        // Guardar y Cargar la Clave API del usuario (para uso local)
+        function saveUserApiKey() {
+            const userKeyInput = document.getElementById('user-api-key');
+            if (userKeyInput) {
+                localStorage.setItem('glowguide_custom_key', userKeyInput.value.trim());
+            }
+        }
+
+        function loadUserApiKey() {
+            const userKeyInput = document.getElementById('user-api-key');
+            const savedKey = localStorage.getItem('glowguide_custom_key');
+            if (userKeyInput && savedKey) {
+                userKeyInput.value = savedKey;
+            }
+        }
+
+        // Obtener la clave de API activa
+        function getActiveApiKey() {
+            const savedKey = localStorage.getItem('glowguide_custom_key');
+            if (savedKey && savedKey.trim() !== "") {
+                return savedKey.trim();
+            }
+            return apiKey; // Clave inyectada por defecto
+        }
+
+        // Toggle para paneles laterales en móvil/tablets
+        function toggleSidebar(id) {
+            const sidebar = document.getElementById(id);
+            if (sidebar) {
+                if (sidebar.classList.contains('translate-x-full') || sidebar.classList.contains('-translate-x-full')) {
+                    sidebar.classList.remove('translate-x-full', '-translate-x-full');
+                    sidebar.classList.add('translate-x-0');
+                } else {
+                    if (id === 'profile-sidebar') {
+                        sidebar.classList.add('-translate-x-full');
+                    } else {
+                        sidebar.classList.add('translate-x-full');
+                    }
+                    sidebar.classList.remove('translate-x-0');
+                }
+            }
+        }
+
+        // Al cambiar cualquier opción del perfil, avisamos al usuario
+        function updateProfileSettings() {
+            const profileIndicator = document.getElementById('profile-indicator');
+            if (profileIndicator) {
+                profileIndicator.classList.remove('hidden');
+            }
+        }
+
+        // Limpiar el perfil de belleza
+        function clearProfile() {
+            document.getElementById('beauty-profile-form').reset();
+            const profileIndicator = document.getElementById('profile-indicator');
+            if (profileIndicator) profileIndicator.classList.add('hidden');
+            showToast("Perfil restablecido", "Se han limpiado todas tus preferencias.");
+        }
+
+        // Obtener el estado de las variables de perfil seleccionadas
+        function getProfileData() {
+            const skinType = document.getElementById('skin-type').value || "Normal";
+            const skinTone = document.getElementById('skin-tone').value || "Claro";
+            
+            let skinSubtone = "Neutro";
+            const subtoneElements = document.getElementsByName('skin-subtone');
+            for (let el of subtoneElements) {
+                if (el.checked) {
+                    skinSubtone = el.value;
+                    break;
+                }
+            }
+
+            const budget = document.getElementById('budget').value || "Económico (Droguería/Supermercado)";
+            const goal = document.getElementById('makeup-goal').value || "Natural para Diario";
+            
+            const prefCrueltyfree = document.getElementById('pref-crueltyfree').checked;
+            const prefVegan = document.getElementById('pref-vegan').checked;
+            const prefClean = document.getElementById('pref-clean').checked;
+
+            return {
+                skinType,
+                skinTone,
+                skinSubtone,
+                budget,
+                goal,
+                prefCrueltyfree,
+                prefVegan,
+                prefClean
+            };
+        }
+
+        // Formatear el perfil del usuario en texto plano para el prompt de la IA
+        function getProfileDataText() {
+            const profile = getProfileData();
+            let preferences = [
+                profile.prefCrueltyfree ? "Cruelty-Free" : "",
+                profile.prefVegan ? "Vegano" : "",
+                profile.prefClean ? "Clean Beauty" : ""
+            ].filter(p => p !== "").join(", ");
+
+            let profileString = "INFORMACIÓN DEL PERFIL DEL USUARIO ACTIVO:\n";
+            profileString += `- Tipo de piel: ${profile.skinType}\n`;
+            profileString += `- Tono de piel: ${profile.skinTone}\n`;
+            profileString += `- Subtono: ${profile.skinSubtone}\n`;
+            profileString += `- Presupuesto preferido: ${profile.budget}\n`;
+            profileString += `- Objetivo del maquillaje: ${profile.goal}\n`;
+            profileString += `- Preferencias especiales: ${preferences || 'Ninguna'}\n`;
+
+            return profileString;
+        }
+
+        // Lógica de Mensajería
+        function handleKeyDown(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function quickPrompt(text) {
+            const input = document.getElementById('user-input');
+            if (input) {
+                input.value = text;
+                sendMessage();
+            }
+        }
+
+        async function sendMessage() {
+            const userInput = document.getElementById('user-input');
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            // Limpiar input de forma segura e inmediata
+            userInput.value = '';
+
+            // Renderizar mensaje del usuario en pantalla
+            appendMessage(text, 'user');
+
+            // Mostrar el indicador de carga
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.classList.remove('hidden');
+            }
+            scrollToBottom();
+
+            // Pautas de seguridad estrictas (Menores de 18 años): No ingredientes abrasivos, promover SPF
+            const systemPrompt = `Actúas como una experta asesora profesional en maquillaje, cosmética y cuidado de la piel llamada Lorelai.
+IMPORTANTE: Tu usuario es menor de edad (menor de 18 años). Ofrece SIEMPRE un enfoque de belleza saludable, seguro, limpio y protector.
+- NUNCA recomiendes tratamientos de alta concentración para adultos como el Retinol, Ácido Glicólico en concentraciones fuertes o peelings químicos abrasivos.
+- En su lugar, promueve el cuidado gentil de la barrera cutánea: hidratación ligera (ácido hialurónico, ceramidas), limpieza suave con agua templada y, sobre todo, la importancia fundamental del protector solar diario (FPS 50+).
+- Mantén un tono amigable, positivo y de empoderamiento saludable. Evita cualquier tema dañino, inapropiado o sugerente.
+
+REGLAS DE FORMATO IMPORTANTES:
+Cada vez que un usuario pida recomendaciones completas o rutinas, debes estructurar estrictamente tu respuesta con los siguientes encabezados en Markdown:
+✨ Diagnóstico
+(Breve resumen y análisis de las necesidades del usuario basadas en su consulta y su perfil activo)
+
+💄 Recomendaciones
+(Detalla de 2 a 4 productos específicos con marcas reales recomendados para ellos, explicando sus beneficios y por qué los seleccionas, además de ventajas y posibles limitaciones de cada uno).
+
+🖌️ Cómo aplicarlo
+(Una guía paso a paso muy fácil y bien detallada para usar o aplicar lo recomendado de manera profesional).
+
+💡 Consejos profesionales
+(Trucos o técnicas especiales para mejorar sustancialmente el resultado final).
+
+REGLAS GENERALES:
+- Si el usuario reporta irritaciones, alergias graves o acné severo, recuérdale amablemente que consulte a un dermatólogo (médico especialista).
+
+A continuación, tienes la información de perfil actual que el usuario ha seleccionado en la barra lateral. Utilízala inteligentemente para dar respuestas súper directas:
+
+${getProfileDataText()}`;
+
+            // Añadir al historial
+            chatHistory.push({ role: "user", parts: [{ text: text }] });
+
+            // Podar historial para evitar saturación de la API (mantener últimos 16 mensajes)
+            if (chatHistory.length > 16) {
+                chatHistory = chatHistory.slice(-16);
+            }
+
+            try {
+                // Intentar llamar a la API de Gemini
+                const responseText = await callGeminiAPI(chatHistory, systemPrompt);
+                
+                // Ocultar indicador de carga
+                if (typingIndicator) {
+                    typingIndicator.classList.add('hidden');
+                }
+
+                // Renderizar mensaje de Lorelai en pantalla
+                appendMessage(responseText, 'model');
+                
+                // Añadir respuesta al historial
+                chatHistory.push({ role: "model", parts: [{ text: responseText }] });
+            } catch (error) {
+                console.warn("Fallo de conexión o API Key ausente. Activando sistema inteligente local (Offline Safe-Mode)...");
+                
+                // SISTEMA DE CONTINGENCIA LOCAL (Perfecto para la exposición de la tarea)
+                setTimeout(() => {
+                    if (typingIndicator) {
+                        typingIndicator.classList.add('hidden');
+                    }
+                    
+                    const localResponse = getMockResponse(text, getProfileData());
+                    appendMessage(localResponse, 'model');
+                    chatHistory.push({ role: "model", parts: [{ text: localResponse }] });
+                    scrollToBottom();
+                }, 1000);
+            }
+
+            scrollToBottom();
+        }
+
+        // Llamada a la API de Gemini con exponencial backoff para estabilidad extrema
+        async function callGeminiAPI(messages, systemInstruction, retries = 3, delay = 800) {
+            const activeKey = getActiveApiKey();
+            if (!activeKey || activeKey.trim() === "") {
+                throw new Error("API Key no configurada.");
+            }
+            
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${activeKey}`;
+            
+            const payload = {
+                contents: messages,
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP Error Status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) {
+                        return text;
+                    } else {
+                        throw new Error("Respuesta vacía o formato incorrecto de la API.");
+                    }
+                } catch (error) {
+                    if (i === retries - 1) {
+                        throw error; 
+                    }
+                    // Espera con retraso exponencial antes del siguiente intento
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // CEREBRO DE CONTINGENCIA LOCAL (Para que tu tarea funcione perfectamente sin internet o sin API Key)
+        function getMockResponse(userQuery, profile) {
+            const q = userQuery.toLowerCase();
+            let result = "";
+
+            // Opciones de marcas basadas en presupuesto
+            let marcas = {
+                skincare: ["CeraVe Loción Hidratante", "La Roche-Posay Toleriane", "Neutrogena Hydro Boost"],
+                protector: ["La Roche-Posay Anthelios SPF 50", "Neutrogena Sun Fresh SPF 50", "ISDIN Fusion Water SPF 50"],
+                base: ["Maybelline Fit Me!", "L'Oréal True Match", "Fenty Beauty Pro Filt'r", "Clinique Even Better"],
+                ojos: ["Paleta e.l.f. Bite Size", "Máscara Maybelline Sky High", "Delineador en gel NYX Epic Wear"],
+                rubores: ["L'Oréal True Match Blush", "NYX Sweet Cheeks", "Fenty Beauty Cheeks Out", "Rare Beauty Liquid Blush"],
+                brochas: ["Real Techniques Everyday Essentials", "e.l.f. Brush Set", "EcoTools Start the Day Set"],
+                labios: ["Maybelline Lifter Gloss", "Bálsamo Labial Burt's Bees", "Laneige Lip Glowy Balm"]
+            };
+
+            if (profile.budget.includes("Económico")) {
+                marcas.skincare = ["CeraVe Loción Hidratante", "Neutrogena Hydro Boost Water Gel", "Simple Limpiador Facial"];
+                marcas.base = ["Maybelline Fit Me Matte + Poreless", "L'Oréal Infallible 24H Fresh Wear", "e.l.f. Flawless Finish"];
+                marcas.rubores = ["e.l.f. Putty Blush", "NYX Sweet Cheeks Cream", "Burt's Bees Powder Blush"];
+            } else if (profile.budget.includes("Alta Gama")) {
+                marcas.skincare = ["Clinique Moisture Surge", "Kiehl's Ultra Facial Cream", "Shiseido Urban Environment SPF"];
+                marcas.base = ["Fenty Beauty Pro Filt'r", "Estée Lauder Double Wear", "Charlotte Tilbury Beautiful Skin"];
+                marcas.rubores = ["Rare Beauty Liquid Blush", "Charlotte Tilbury Matte Beauty Blush Wand", "Dior Backstage Rosy Glow"];
+            }
+
+            // NUEVA PREGUNTA 1: Ingredientes y Cosméticos Químicos / Clean Beauty
+            if (q.includes("ingrediente") || q.includes("quimic") || q.includes("parabeno") || q.includes("sulfat") || q.includes("toxico") || q.includes("seguro") || q.includes("clean")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Para pieles jóvenes o sensibles (tipo de piel: **${profile.skinType}**), es de suma importancia aprender a leer las etiquetas cosméticas. Debemos priorizar fórmulas hipoalergénicas, libres de fragancias artificiales pesadas y aceites minerales que obstruyan los poros.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Ingrediente Estrella 1: <strong class="font-bold text-beauty-900">Ácido Hialurónico</strong>. Retiene el agua de forma natural sin aportar nada de grasa. (Recomendado: ${marcas.skincare[1]})\n`;
+                result += `- Ingrediente Estrella 2: <strong class="font-bold text-beauty-900">Centella Asiática o Aloe Vera</strong>. Calmantes naturales perfectos para calmar rojeces o piel reactiva.\n`;
+                result += `- Compuestos a evitar: <strong class="font-bold text-beauty-900">Alcohol Desnaturalizado y Fragancias Artificiales fuertes</strong> en los primeros lugares de la lista de ingredientes (pueden irritar y resecar tu barrera).\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. Revisa siempre la lista "INCI" (ingredientes en la parte posterior). Los primeros 5 ingredientes son los de mayor concentración.\n`;
+                result += `2. Si un producto nuevo te da dudas, haz una **prueba de parche**: aplica un puntito del producto en tu antebrazo o cuello y espera 24 horas para ver si tu piel reacciona.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Hipoalergénico y No Comedogénico**: Busca siempre estas dos palabras clave en los envases. Significa que han sido probados para minimizar alergias y no te causarán granitos.\n`;
+                result += `- **Evita exfoliantes fuertes**: Los ácidos tipo peeling profundo no son adecuados para uso diario en tu edad. ¡Un limpiador suave y un hidratante bastan para brillar!`;
+            }
+            // NUEVA PREGUNTA 2: Cruelty-Free y Vegano
+            else if (q.includes("cruelty") || q.includes("vegano") || q.includes("animal") || q.includes("test")) {
+                result += `✨ Diagnóstico\n`;
+                result += `La cosmética ética es una tendencia maravillosa y muy saludable. Tener preferencias como **Cruelty-Free** (sin testeo en animales) o **Vegano** (sin ingredientes derivados de animales como cera de abejas o carmín) es excelente para el planeta.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Marca Certificada 1: <strong class="font-bold text-beauty-900">e.l.f. Cosmetics</strong>. Marca 100% libre de crueldad y 100% vegana a nivel mundial, con precios muy accesibles.\n`;
+                result += `- Marca Certificada 2: <strong class="font-bold text-beauty-900">NYX Professional Makeup</strong>. Certificada por PETA como Cruelty-Free, con fórmulas profesionales increíbles.\n`;
+                result += `- Marca Certificada 3: <strong class="font-bold text-beauty-900">Rare Beauty o Fenty Beauty</strong>. Opciones de gama alta con fuerte compromiso ético y formulaciones seguras.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Busca el conejito**: Revisa los logotipos oficiales en el reverso del empaque (Leaping Bunny, PETA o Choose Cruelty-Free).\n`;
+                result += `2. **Lee la etiqueta vegana**: "Cruelty-free" significa que no se testea en animales, pero un producto puede tener cera de abejas o colágeno. Si buscas que sea 100% vegano, busca específicamente el sello "Vegan".\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Pelo sintético**: Elige siempre brochas de maquillaje con cerdas sintéticas (como las de Taklon). Son higiénicas, fáciles de lavar, súper suaves y no utilizan pelo de animal real.\n`;
+                result += `- **Apps de ayuda**: Puedes usar aplicaciones móviles gratuitas como "Bunny Free" o "Cruelty Cutter" para escanear códigos de barras en las tiendas y comprobar su estatus ético al instante.`;
+            }
+            // NUEVA PREGUNTA 3: Brochas, Esponjas y Herramientas
+            else if (q.includes("brocha") || q.includes("esponja") || q.includes("herramienta") || q.includes("aplicador") || q.includes("pincel")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Las herramientas son el secreto para que los cosméticos se difuminen perfectamente en tu piel y el resultado se vea natural y profesional. No necesitas un kit gigante para empezar, solo un par de piezas clave.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Herramienta 1: <strong class="font-bold text-beauty-900">Esponja de Maquillaje de Poliuretano</strong>. Ideal para aplicar bases y correctores de forma jugosa e impecable.\n`;
+                result += `- Herramienta 2: <strong class="font-bold text-beauty-900">${marcas.brochas[0]}</strong>. Un kit inicial de brochas sintéticas multiusos para polvos, rubor y difuminar sombras.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Usa la esponja HÚMEDA**: Sumérgela en agua, exprímela por completo con una toalla limpia hasta que doble su tamaño. Al estar húmeda, no absorberá de más tus cosméticos y dejará un acabado fresco.\n`;
+                result += `2. **Movimiento de toques**: Nunca arrastres la esponja o brocha sobre tu piel, da pequeños toquecitos sobre las zonas para fundir el producto.\n`;
+                result += `3. **Limpieza**: Lava tus herramientas una vez por semana con jabón neutro suave para evitar la acumulación de bacterias que causan brotes en la piel.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Secado de brochas**: Después de lavarlas, déjalas secar en posición horizontal o inclinadas hacia abajo sobre una toalla. Si las dejas secar verticalmente, el agua entrará al mango y aflojará el pegamento de las cerdas.\n`;
+                result += `- **Dedos limpios**: ¡Tus dedos son una excelente herramienta! El calor natural de tus manos es perfecto para difuminar correctores cremosos bajo los ojos de forma ligera.`;
+            }
+            // NUEVA PREGUNTA 4: Rubores, Iluminadores y Brillos Labiales
+            else if (q.includes("rubor") || q.includes("blush") || q.includes("iluminador") || q.includes("highlighter") || q.includes("labial") || q.includes("gloss") || q.includes("bálsamo") || q.includes("balm") || q.includes("labios")) {
+                result += `✨ Diagnóstico\n`;
+                result += `¡Los rubores, iluminadores y glosses son mis favoritos! Aportan vida, juventud y un brillo hermoso a tu rostro de forma instantánea. Para tu perfil (piel **${profile.skinType}** y subtono **${profile.skinSubtone}**), buscaremos fórmulas frescas y fáciles de difuminar.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- El Rubor Ideal: <strong class="font-bold text-beauty-900">${marcas.rubores[1]}</strong>. Si tu piel tiende a ser seca o mixta, un rubor en crema o líquido se difumina como un sueño dando un aspecto saludable.\n`;
+                result += `- El Iluminador Sutil: <strong class="font-bold text-beauty-900">L'Oréal Lumi Glotion o e.l.f. Halo Glow</strong>. Aportan una luz preciosa de aspecto húmedo sin glitter tosco ni partículas pesadas.\n`;
+                result += `- El Brillo de Labios: <strong class="font-bold text-beauty-900">${marcas.labios[0]}</strong>. Hidratación superior y un volumen brillante precioso que complementa cualquier look.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Rubor**: Aplícalo en la parte alta de tus mejillas (los pómulos) y difumínalo hacia arriba, en dirección a la sien, para lograr un efecto 'lifting' fresco.\n`;
+                result += `2. **Iluminador**: Coloca una cantidad mínima en los puntos altos del rostro: hueso del pómulo, puente de la nariz y arco de cupido en los labios.\n`;
+                result += `3. **Labios**: Aplica tu bálsamo primero para suavizar la textura y encima tu gloss favorito en el centro de los labios.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Efecto monocromático**: Usa un poquito de tu rubor en crema también en tus párpados como sombra de ojos y en tus labios con un toque de bálsamo. ¡Un look súper integrado, natural y rápido en menos de 3 minutos!\n`;
+                result += `- **Subtono armonioso**: Si tu subtono es cálido, prefiere rubores durazno y dorados. Si tu subtono es frío, los tonos rosa pastel y plata te sentarán de maravilla.`;
+            }
+            // Escenario de Skincare
+            else if (q.includes("skin") || q.includes("prepar") || q.includes("rutina") || q.includes("hidrat") || q.includes("limp")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Para lograr un maquillaje impecable y duradero, la preparación de la piel es el 90% del trabajo. Tu tipo de piel es **${profile.skinType}** y tu objetivo es un acabado **${profile.goal}**. Necesitamos hidratar profundamente con texturas ligeras y seguras para tu edad, sin sobrecargar tus poros.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Recomendación 1: <strong class="font-bold text-beauty-900">${marcas.skincare[2]}</strong>. Limpiador gentil sin jabón para eliminar impurezas sin resecar tu barrera natural.\n`;
+                result += `- Recomendación 2: <strong class="font-bold text-beauty-900">${marcas.skincare[1]}</strong>. Gel-crema hidratante con Ácido Hialurónico que aporta agua a las células sin dejar sensación grasosa.\n`;
+                result += `- Recomendación 3: <strong class="font-bold text-beauty-900">${marcas.protector[1]}</strong>. Protector solar fluido no comedogénico SPF 50+, indispensable para protegerte todos los días del sol.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Limpieza**: Lava tu rostro con agua templada y tu limpiador gentil dando masajes circulares. Enjuaga muy bien.\n`;
+                result += `2. **Hidratación**: Aplica 3 gotitas del gel hidratante en frente, mejillas y barbilla. Distribuye suavemente hacia afuera.\n`;
+                result += `3. **Protección**: Espera 1 minuto a que se absorba y aplica tu protector solar de manera uniforme.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **La regla de los 5 minutos**: Deja siempre pasar unos minutos entre tu rutina de skincare y el maquillaje para que los productos no se "enrollen" o creen textura arenosa.\n`;
+                result += `- **Cuidado nocturno**: Nunca te duermas con maquillaje; limpiar tu piel por la noche es el secreto de un rostro luminoso.`;
+            }
+            // Escenario de Bases de Maquillaje
+            else if (q.includes("base") || q.includes("maquillaje") || q.includes("tono") || q.includes("subtono") || q.includes("color")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Al buscar una base perfecta para piel **${profile.skinType}** con tono **${profile.skinTone}** y subtono **${profile.skinSubtone}**, el objetivo es lograr un cutis unificado, natural y cómodo. Evitaremos fórmulas muy pesadas o con ingredientes comedogénicos.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Recomendación 1: <strong class="font-bold text-beauty-900">${marcas.base[0]}</strong>. Una opción excelente con acabado natural que controla el brillo en las zonas T y se adapta de forma fluida a tu tono de piel.\n`;
+                result += `- Recomendación 2: <strong class="font-bold text-beauty-900">${marcas.base[1]}</strong>. Base súper ligera y transpirable que se siente como una segunda piel, ideal para uso diario o escolar.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. Con tu rostro limpio e hidratado, coloca pequeños puntos de base en el centro del rostro (nariz, frente y mejillas).\n`;
+                result += `2. Utiliza una esponja de maquillaje húmeda dando ligeros toques (no arrastres) para fundir el producto de forma invisible hacia el exterior del rostro.\n`;
+                result += `3. Difumina muy bien en la zona de la mandíbula y el cuello para evitar el "efecto máscara".\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Prueba de color**: El mejor lugar para probar si un tono de base te queda perfecto es en la línea de la mandíbula, nunca en la mano.\n`;
+                result += `- **Menos es más**: Aplica poca cantidad al inicio. Siempre puedes añadir una segunda capa ligera donde necesites más cobertura.`;
+            }
+            // Escenario de Ojos o Cejas
+            else if (q.includes("ojo") || q.includes("sombra") || q.includes("pest") || q.includes("ceja") || q.includes("deline")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Para un look de ojos natural, juvenil y fresco adecuado para tu rango de edad, buscamos resaltar la mirada de forma suave y sin esfuerzo. Trabajaremos con tonos tierra cálidos/fríos según tu subtono **${profile.skinSubtone}**.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Recomendación 1: <strong class="font-bold text-beauty-900">${marcas.ojos[0]}</strong>. Paleta de sombras compacta con tonos mate y satinados neutros fáciles de difuminar.\n`;
+                result += `- Recomendación 2: <strong class="font-bold text-beauty-900">${marcas.ojos[1]}</strong>. Máscara de pestañas ligera que aporta longitud y volumen natural sin dejar grumos pesados.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Sombra de transición**: Toma un tono café claro mate y aplícalo sobre la cuenca del ojo con movimientos de vaivén para dar profundidad.\n`;
+                result += `2. **Punto de luz**: Con tu dedo o una brocha plana, coloca una sombra brillante clarita en el lagrimal y en el párpado móvil.\n`;
+                result += `3. **Pestañas**: Riza tus pestañas con cuidado y aplica la máscara desde la raíz a las puntas en movimiento de zigzag para separarlas.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Cejas naturales**: Peina tus cejas con un gel transparente hacia arriba para darles un aspecto ordenado y fresco sin necesidad de rellenar con lápiz oscuro.\n`;
+                result += `- **Delineado invisible**: Rellena con lápiz café suave la línea interna superior para enmarcar el ojo de forma muy sutil.`;
+            }
+            // Escenario de Duración, Brillo o Fijación
+            else if (q.includes("dur") || q.includes("fij") || q.includes("polvo") || q.includes("brill") || q.includes("agriet")) {
+                result += `✨ Diagnóstico\n`;
+                result += `Mantener el maquillaje fresco todo el día en una piel **${profile.skinType}** requiere una técnica inteligente de sellado. No se trata de aplicar capas gruesas de polvo, sino de fijar estratégicamente las áreas donde se genera oleosidad.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Recomendación 1: <strong class="font-bold text-beauty-900">Maybelline Fit Me Loose Powder</strong>. Polvo traslúcido suelto ultra-fino que sella el maquillaje de forma invisible.\n`;
+                result += `- Recomendación 2: <strong class="font-bold text-beauty-900">NYX Matte Finish Setting Spray</strong>. Bruma fijadora ligera que funde el polvo con la piel y prolonga la duración.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. Tras aplicar tu base o corrector, retira el exceso de grasa presionando suavemente un pañuelo absorbente.\n`;
+                result += `2. Toma un poco de polvo suelto con una brocha grande y esponjosa, sacude el exceso, y aplícalo con toques suaves en la zona T (frente, nariz y barbilla).\n`;
+                result += `3. Rocía el spray fijador a unos 20 cm de distancia de tu rostro en forma de 'X' e 'Y'. Deja secar al aire.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Evita el exceso de polvo**: Colocar demasiado polvo seco debajo de los ojos puede marcar líneas y dar aspecto deshidratado. Usa solo un velo ligero.\n`;
+                result += `- **Papelitos secantes**: Si estás en el colegio o la calle y notas brillo, usa papel absorbente de arroz en lugar de aplicar más capas de polvo.`;
+            }
+            // Escenario por defecto / Saludo general adaptado
+            else {
+                result += `✨ Diagnóstico\n`;
+                result += `¡Excelente pregunta! He tomado en cuenta tu perfil de piel **${profile.skinType}** y tu objetivo **${profile.goal}** para darte una asesoría completamente adaptada y segura.\n\n`;
+                
+                result += `💄 Recomendaciones\n`;
+                result += `- Recomendación 1: <strong class="font-bold text-beauty-900">${marcas.skincare[1]}</strong>. Un gel de hidratación ligera y refrescante, ideal para lucir una piel jugosa antes de cualquier maquillaje.\n`;
+                result += `- Recomendación 2: <strong class="font-bold text-beauty-900">${marcas.base[1]}</strong>. Una crema con color tipo Tinted Moisturizer o base ligera que empareja el rostro de forma invisible.\n\n`;
+                
+                result += `🖌️ Cómo aplicarlo\n`;
+                result += `1. **Paso de preparación**: Lava tu rostro, hidrátalo muy bien y no olvides tu protector solar favorito.\n`;
+                result += `2. **Paso de color**: Aplica una capa delgada de tu base ligera con tus dedos limpios o esponja para un acabado uniforme y natural.\n`;
+                result += `3. **Paso de labios**: Sella el look con un bálsamo hidratante con un toque de color o gloss.\n\n`;
+                
+                result += `💡 Consejos profesionales\n`;
+                result += `- **Piel saludable primero**: El mejor secreto de belleza es una piel bien hidratada y limpia. ¡Los resultados del maquillaje lucirán el doble de hermosos!\n`;
+                result += `- **Exposición Escolar**: Si vas a exponer esta aplicación en tu clase, ¡cuéntales cómo el perfil de la izquierda se comunica con el chat para personalizar cada producto!`;
+            }
+
+            return result;
+        }
+
+        // Renderizar burbujas de mensaje en el chat
+        function appendMessage(text, role) {
+            const chatMessages = document.getElementById('chat-messages');
+            const typingIndicator = document.getElementById('typing-indicator');
+
+            if (!chatMessages) return;
+
+            const msgContainer = document.createElement('div');
+            msgContainer.className = `flex gap-3 max-w-2xl ${role === 'user' ? 'ml-auto justify-end' : ''} animate-fade-in`;
+
+            const formattedText = formatMarkdown(text, role === 'model');
+
+            if (role === 'user') {
+                msgContainer.innerHTML = `
+                    <div class="bg-beauty-500 text-white rounded-2xl rounded-tr-none p-4 shadow-md max-w-full">
+                        <p class="text-sm leading-relaxed">${formattedText}</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-beauty-400 flex items-center justify-center text-white flex-shrink-0 text-xs font-bold">
+                        Tú
+                    </div>
+                `;
+            } else {
+                msgContainer.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-beauty-200 flex items-center justify-center text-beauty-700 flex-shrink-0 text-xs font-serif font-semibold">
+                        L
+                    </div>
+                    <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-beauty-100 max-w-full">
+                        <div class="text-sm leading-relaxed text-beauty-900 markdown-content">${formattedText}</div>
+                    </div>
+                `;
+            }
+
+            // Insertar antes del indicador de carga si está presente
+            if (typingIndicator) {
+                chatMessages.insertBefore(msgContainer, typingIndicator);
+            } else {
+                chatMessages.appendChild(msgContainer);
+            }
+        }
+
+        // Formateador de Markdown a HTML adaptativo
+        function formatMarkdown(text, isAI) {
+            if (!text) return "";
+            
+            let html = text
+                .replace(/^✨\s*Diagnóstico/gm, '<h3 class="font-serif font-bold text-base text-beauty-900 mt-4 mb-2 flex items-center gap-1.5 border-b pb-1 border-beauty-100"><i data-lucide="sparkles" class="w-4 h-4 text-beauty-500"></i> ✨ Diagnóstico</h3>')
+                .replace(/^💄\s*Recomendaciones/gm, '<h3 class="font-serif font-bold text-base text-beauty-900 mt-5 mb-2 flex items-center gap-1.5 border-b pb-1 border-beauty-100"><i data-lucide="sparkles" class="w-4 h-4 text-beauty-500"></i> 💄 Recomendaciones</h3>')
+                .replace(/^🖌️\s*Cómo aplicarlo/gm, '<h3 class="font-serif font-bold text-base text-beauty-900 mt-5 mb-2 flex items-center gap-1.5 border-b pb-1 border-beauty-100"><i data-lucide="sparkles" class="w-4 h-4 text-beauty-500"></i> 🖌️ Cómo aplicarlo</h3>')
+                .replace(/^💡\s*Consejos profesionales/gm, '<h3 class="font-serif font-bold text-base text-beauty-900 mt-5 mb-2 flex items-center gap-1.5 border-b pb-1 border-beauty-100"><i data-lucide="sparkles" class="w-4 h-4 text-beauty-500"></i> 💡 Consejos profesionales</h3>');
+
+            // Negritas
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-beauty-900">$1</strong>');
+            
+            // Cursivas
+            html = html.replace(/\*(.*?)\*/g, '<em class="italic">$1</em>');
+
+            // Listas ordenadas e inordenadas
+            html = html.replace(/^\s*-\s+(.*)$/gm, '<li class="ml-4 list-disc text-xs text-beauty-800 mt-1">$1</li>');
+            html = html.replace(/^\s*\d+\.\s+(.*)$/gm, '<li class="ml-4 list-decimal text-xs text-beauty-800 mt-1">$1</li>');
+
+            // Integración de botones interactivos de Guardado en Tocador
+            if (isAI) {
+                html = html.replace(/(?:Producto \d+:|Recomendación \d+:|Marca Certificada \d+:|Herramienta \d+:)\s*<strong class="font-bold text-beauty-900">(.*?)<\/strong>/g, (match, productName) => {
+                    const cleanName = productName.replace(/'|"/g, "").trim();
+                    return `${match} <button onclick="saveProductToVanity('${cleanName}')" class="inline-flex items-center gap-1 px-2.5 py-0.5 ml-2 bg-beauty-100 hover:bg-beauty-200 text-beauty-700 text-[10px] rounded-full font-semibold transition-colors"><i data-lucide="plus" class="w-3 h-3"></i> Guardar en Tocador</button>`;
+                });
+                
+                // Formato alternativo para nombres de productos que estén en el mock local
+                html = html.replace(/<strong class="font-bold text-beauty-900">(CeraVe|Neutrogena|La Roche-Posay|Maybelline|L'Oréal|Fenty|Clinique|ISDIN|e\.l\.f\.|Simple|Estée|Charlotte|NYX|Rare|Real Techniques|Burt's Bees|Laneige)(.*?)<\/strong>/g, (match, brand, rest) => {
+                    const cleanName = (brand + rest).replace(/'|"/g, "").trim();
+                    return `${match} <button onclick="saveProductToVanity('${cleanName}')" class="inline-flex items-center gap-1 px-2.5 py-0.5 ml-2 bg-beauty-100 hover:bg-beauty-200 text-beauty-700 text-[10px] rounded-full font-semibold transition-colors"><i data-lucide="plus" class="w-3 h-3"></i> Guardar</button>`;
+                });
+            }
+
+            // Saltos de línea
+            html = html.replace(/\n/g, '<br>');
+
+            // Forzar actualización diferida de iconos de Lucide
+            setTimeout(() => {
+                safeCreateIcons();
+            }, 50);
+
+            return html;
+        }
+
+        // Desplazamiento automático al final de los mensajes
+        function scrollToBottom() {
+            const chatMessages = document.getElementById('chat-messages');
+            if (chatMessages) {
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+
+        // Lógica del Tocador Virtual
+        function saveProductToVanity(productName) {
+            const cleanName = productName.trim();
+            if (!cleanName || savedVanityProducts.includes(cleanName)) {
+                showToast("Ya está en tu tocador", `"${cleanName}" ya está registrado.`);
+                return;
+            }
+
+            savedVanityProducts.push(cleanName);
+            updateVanityUI();
+            saveVanityToLocalStorage();
+            showToast("Guardado en Tocador", `"${cleanName}" se ha añadido a tu lista.`);
+        }
+
+        function addQuickProduct() {
+            const input = document.getElementById('quick-product-name');
+            if (!input) return;
+            const name = input.value.trim();
+            if (!name) return;
+            
+            saveProductToVanity(name);
+            input.value = '';
+        }
+
+        function removeProductFromVanity(index) {
+            const removed = savedVanityProducts.splice(index, 1);
+            updateVanityUI();
+            saveVanityToLocalStorage();
+            showToast("Eliminado", `"${removed}" ha sido retirado de tu tocador.`);
+        }
+
+        function updateVanityUI() {
+            const list = document.getElementById('vanity-list');
+            const emptyMsg = document.getElementById('empty-vanity-msg');
+            const badge = document.getElementById('vanity-badge');
+
+            if (!list) return;
+
+            // Vaciar lista actual
+            list.innerHTML = '';
+
+            if (savedVanityProducts.length === 0) {
+                if (emptyMsg) list.appendChild(emptyMsg);
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+
+            if (badge) {
+                badge.textContent = savedVanityProducts.length;
+                badge.classList.remove('hidden');
+            }
+
+            savedVanityProducts.forEach((product, idx) => {
+                const item = document.createElement('div');
+                item.className = 'flex items-center justify-between bg-beauty-50 border border-beauty-200 rounded-xl p-2.5 animate-fade-in hover:shadow-xs transition-shadow';
+                item.innerHTML = `
+                    <div class="flex items-center gap-2 overflow-hidden">
+                        <div class="w-6 h-6 bg-beauty-200 rounded-full flex items-center justify-center text-beauty-500 flex-shrink-0">
+                            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        </div>
+                        <span class="text-xs font-medium text-beauty-900 truncate pr-2">${product}</span>
+                    </div>
+                    <button onclick="removeProductFromVanity(${idx})" class="p-1 text-beauty-400 hover:text-beauty-700 transition-colors" title="Eliminar">
+                        <i data-lucide="trash" class="w-4 h-4"></i>
+                    </button>
+                `;
+                list.appendChild(item);
+            });
+
+            safeCreateIcons();
+        }
+
+        // Copiar lista al portapapeles de manera segura
+        function copyVanityList() {
+            if (savedVanityProducts.length === 0) {
+                showToast("Tocador vacío", "Añade algunos productos recomendados para copiarlos.");
+                return;
+            }
+
+            const headerText = "💄 MI LISTA DE PRODUCTOS RECOMENDADOS - GLOWGUIDE AI 💄\n\n";
+            const bodyText = savedVanityProducts.map((p, i) => `${i + 1}. ${p}`).join("\n");
+            const fullText = headerText + bodyText + "\n\nRecomendado de manera personalizada por GlowGuide.";
+
+            // Elemento temporal invisible para compatibilidad
+            const textarea = document.createElement('textarea');
+            textarea.value = fullText;
+            textarea.style.position = 'fixed';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("¡Copiado con éxito!", "Tu lista de productos está en tu portapapeles.");
+            } catch (err) {
+                showToast("Error al copiar", "No se pudo copiar automáticamente.");
+            }
+            
+            document.body.removeChild(textarea);
+        }
+
+        // Almacenamiento local básico
+        function saveVanityToLocalStorage() {
+            try {
+                localStorage.setItem('glowguide_vanity', JSON.stringify(savedVanityProducts));
+            } catch (e) {
+                console.error("No se pudo guardar en LocalStorage:", e);
+            }
+        }
+
+        function loadVanityFromLocalStorage() {
+            try {
+                const data = localStorage.getItem('glowguide_vanity');
+                if (data) {
+                    savedVanityProducts = JSON.parse(data);
+                    updateVanityUI();
+                }
+            } catch(e) {
+                savedVanityProducts = [];
+            }
+        }
+
+        // Toast de notificaciones
+        let notifTimeout;
+        function showToast(title, message) {
+            const notif = document.getElementById('custom-notification');
+            const notifTitle = document.getElementById('notif-title');
+            const notifMsg = document.getElementById('notif-message');
+
+            if (!notif) return;
+
+            if (notifTitle) notifTitle.textContent = title;
+            if (notifMsg) notifMsg.textContent = message;
+
+            notif.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            notif.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+
+            clearTimeout(notifTimeout);
+            notifTimeout = setTimeout(() => {
+                hideNotification();
+            }, 4000);
+        }
+
+        function hideNotification() {
+            const notif = document.getElementById('custom-notification');
+            if (notif) {
+                notif.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                notif.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+            }
+        }
+    </script>
+</body>
+</html>
